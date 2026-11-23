@@ -11,6 +11,7 @@
 #include "stdbool.h"
 #include "main.h"
 
+
 // --------------------------------------------------------------------------------------------------------------------
 
 #define IP_ADDRESS_0 192
@@ -36,6 +37,8 @@
 #define MAC_5 0x00
 
 #define STRING_LENGTH 		16
+
+#define AVERAGE_COUNT 10
 
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -133,13 +136,15 @@ typedef struct {
 	bool default_cfg;
 	double voltage;
 	uint32_t range;
+	bsp_calibration_t ltc2400_auto_calib;
 } bsp_t;
 
 // --------------------------------------------------------------------------------------------------------------------
 
 
 void bsp_init();
-HAL_StatusTypeDef bsp_read_voltage(SPI_HandleTypeDef *hspi, double *voltage);
-HAL_StatusTypeDef bsp_set_voltage(SPI_HandleTypeDef *hspi, double voltage);
+HAL_StatusTypeDef bsp_read_voltage(double *voltage);
+HAL_StatusTypeDef bsp_set_voltage(double voltage);
+HAL_StatusTypeDef bsp_auto_calib();
 
 #endif /* APPLICATION_USER_BSP_BSP_H_ */

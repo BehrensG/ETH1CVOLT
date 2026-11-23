@@ -90,7 +90,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  HAL_Delay(100);
+ // HAL_Delay(100);
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -105,9 +105,11 @@ int main(void)
   MX_SPI3_Init();
   MX_I2C3_Init();
   MX_SPI1_Init();
+  bsp_init();
+  HAL_Delay(100);
   MX_ETH_Init();
   /* USER CODE BEGIN 2 */
-  bsp_init();
+  // bsp_init();
   /* USER CODE END 2 */
 
   MX_ThreadX_Init();

@@ -49,8 +49,7 @@
 // ----------------------------------------------------------------------------
 
 extern bsp_t bsp;
-extern SPI_HandleTypeDef hspi1;
-extern SPI_HandleTypeDef hspi3;
+
 
 // ----------------------------------------------------------------------------
 
@@ -111,7 +110,6 @@ scpi_result_t SCPI_SystemErrorQ(scpi_t *context) {
 // ----------------------------------------------------------------------------
 
 scpi_result_t SCPI_TS(scpi_t *context) {
-
 	return SCPI_RES_OK;
 }
 
@@ -142,7 +140,7 @@ scpi_result_t SCPI_Range(scpi_t *context) {
 
 		if (20 == bsp.range) {
 			bsp.voltage = bsp.voltage * 2;
-			bsp_set_voltage(&hspi3, bsp.voltage);
+			bsp_set_voltage( bsp.voltage);
 		}
 
 		bsp.range = value;
@@ -156,7 +154,7 @@ scpi_result_t SCPI_Range(scpi_t *context) {
 
 		if (10 == bsp.range) {
 			bsp.voltage = bsp.voltage / 2;
-			bsp_set_voltage(&hspi3, bsp.voltage);
+			bsp_set_voltage( bsp.voltage);
 		}
 
 		bsp.range = value;
@@ -199,7 +197,7 @@ scpi_result_t SCPI_Voltage(scpi_t *context) {
 		} else {
 			bsp.voltage = value;
 		}
-		bsp_set_voltage(&hspi3, bsp.voltage);
+		bsp_set_voltage(bsp.voltage);
 
 		return SCPI_RES_OK;
 	}
@@ -209,9 +207,9 @@ scpi_result_t SCPI_Voltage(scpi_t *context) {
 	scpi_result_t SCPI_VoltageQ(scpi_t *context) {
 		HAL_StatusTypeDef status;
 		double meas = 0.0;
-		status = bsp_read_voltage(&hspi1, &meas);
+		status = bsp_read_voltage(&meas);
 		if (HAL_OK == status)
-			SCPI_ResultFloat(context, meas);
+			SCPI_ResultDouble(context, meas);
 		else {
 			SCPI_ErrorPush(context, SCPI_ERROR_HARDWARE_ERROR);
 			return SCPI_RES_ERR;

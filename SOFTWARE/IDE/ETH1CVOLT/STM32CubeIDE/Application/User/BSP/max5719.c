@@ -20,8 +20,11 @@ extern SPI_HandleTypeDef hspi3;
 
 void max5719_init(void) {
 
+#if defined(MAX5719_UNIPOLAR)
 	max5719_set_voltage(&hspi3, 0);
-
+#elif defined(MAX5719_BIPOLAR)
+	max5719_set_voltage(&hspi3, 2.5);
+#endif
 }
 
 static uint32_t max5719_volt_to_code(double voltage) {
