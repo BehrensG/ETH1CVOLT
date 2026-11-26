@@ -45,11 +45,13 @@ void bsp_measure_thread_entry(ULONG thread_input) {
 		if (flag_value & FLAG_VOLT_CHANGE) {
 			meas_count = 0;
 			sum = 0.0;
+
 		}
 
 		bsp_read_voltage(&tmp_meas);
 		sum += tmp_meas;
 		meas_count++;
+
 
 		if (meas_count == SAMPLE_COUNT) {
 			avrg = sum / meas_count;

@@ -205,20 +205,19 @@ scpi_result_t SCPI_Voltage(scpi_t *context) {
 // ----------------------------------------------------------------------------
 
 scpi_result_t SCPI_VoltageQ(scpi_t *context) {
-	HAL_StatusTypeDef status;
-	uint32_t flag_value = 0;
-	uint32_t start_time = tx_time_get();
-	uint32_t timeout_ticks = 10000;
 
-	while (FLAG_MEAS_DONE != (flag_value & FLAG_MEAS_DONE)) {
-		tx_event_flags_get(&bsp_event_ptr, FLAG_MEAS_DONE, TX_OR_CLEAR,
-				&flag_value, TX_NO_WAIT);
-		tx_thread_sleep(20);
-		if ((tx_time_get() - start_time) >= timeout_ticks) {
-			SCPI_ErrorPush(context, SCPI_ERROR_TIME_OUT);
-			return SCPI_RES_ERR;
-		}
+	double tmp_meas = 0.0;
+	double sum = 0.0;
+	double avrg = 0.0;
+
+	for (uint8_t i = 0; i < 10; i++)
+	{
+		bsp_read_voltage(&tmp_meas);
+		sum += tmp_meas;
 	}
+		avrg = sum / 10;
+		bsp.meas = avrg;
+
 	SCPI_ResultDouble(context, bsp.meas);
 
 	return SCPI_RES_OK;
