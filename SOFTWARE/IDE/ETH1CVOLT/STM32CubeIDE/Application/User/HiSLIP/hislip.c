@@ -298,5 +298,5 @@ void server_thread_entry(ULONG thread_input) {
 void hislip_CreateTask(void) {
 	tx_thread_create(&server_thread, "HiSLIP Server Thread",
 			server_thread_entry, 0, server_thread_stack,
-			HISLIP_THREAD_STACKSIZE, 10, 1, TX_NO_TIME_SLICE, TX_AUTO_START);
+			HISLIP_THREAD_STACKSIZE, 4, 1, TX_NO_TIME_SLICE, TX_AUTO_START);
 }

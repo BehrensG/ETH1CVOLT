@@ -40,6 +40,10 @@
 
 #define AVERAGE_COUNT 10
 
+#define FLAG_MEAS_DONE 		0x00000004
+#define FLAG_VOLT_CHANGE	0x00000002
+
+
 // --------------------------------------------------------------------------------------------------------------------
 
 #pragma pack(push, 1)
@@ -137,6 +141,7 @@ typedef struct {
 	double voltage;
 	uint32_t range;
 	bsp_calibration_t ltc2400_auto_calib;
+	double meas;
 } bsp_t;
 
 // --------------------------------------------------------------------------------------------------------------------
@@ -146,5 +151,6 @@ void bsp_init();
 HAL_StatusTypeDef bsp_read_voltage(double *voltage);
 HAL_StatusTypeDef bsp_set_voltage(double voltage);
 HAL_StatusTypeDef bsp_auto_calib();
+void bsp_init_threads();
 
 #endif /* APPLICATION_USER_BSP_BSP_H_ */

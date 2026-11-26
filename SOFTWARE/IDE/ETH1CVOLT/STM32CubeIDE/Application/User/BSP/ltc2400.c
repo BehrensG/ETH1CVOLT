@@ -25,7 +25,7 @@ HAL_StatusTypeDef ltc2400_read_voltage(SPI_HandleTypeDef *hspi, double *voltage)
 	hal_status = HAL_SPI_Receive(hspi, rx_buf, 4, 2000);
 	LL_GPIO_SetOutputPin(MCU_ADC_NSS_GPIO_Port, MCU_ADC_NSS_Pin);
 
-	HAL_Delay(170);
+	HAL_Delay(180);
 
 	LL_GPIO_ResetOutputPin(MCU_ADC_NSS_GPIO_Port, MCU_ADC_NSS_Pin);
 	hal_status = HAL_SPI_Receive(hspi, rx_buf, 4, 2000);

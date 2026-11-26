@@ -9,6 +9,7 @@
 #include "dg412.h"
 #include "ltc2400.h"
 #include "max5719.h"
+#include "app_azure_rtos.h"
 
 bsp_t bsp;
 
@@ -22,12 +23,58 @@ extern SPI_HandleTypeDef hspi3;
 
 #define SAMPLE_COUNT 10
 
+TX_EVENT_FLAGS_GROUP bsp_event_ptr;
+TX_THREAD bsp_measure_thread;
 
-void bsp_init_data(void)
-{
+__attribute__((aligned(4)))     int8_t bsp_measure_thread_stack[512];
+
+void bsp_measure_thread_entry(ULONG thread_input) {
+	TX_THREAD_NOT_USED(thread_input);
+
+	static uint32_t meas_count = 0;
+	uint32_t flag_value = 0;
+	double tmp_meas = 0.0;
+	double sum = 0.0;
+	double avrg = 0.0;
+
+	while (1) {
+		tx_thread_sleep(20);
+
+		tx_event_flags_get(&bsp_event_ptr, FLAG_VOLT_CHANGE, TX_OR_CLEAR,
+				&flag_value, TX_NO_WAIT);
+		if (flag_value & FLAG_VOLT_CHANGE) {
+			meas_count = 0;
+			sum = 0.0;
+		}
+
+		bsp_read_voltage(&tmp_meas);
+		sum += tmp_meas;
+		meas_count++;
+
+		if (meas_count == SAMPLE_COUNT) {
+			avrg = sum / meas_count;
+			bsp.meas = avrg;
+			meas_count = 0;
+			sum = 0.0;
+			tx_event_flags_set(&bsp_event_ptr, FLAG_MEAS_DONE, TX_OR);
+		}
+	}
+}
+
+void bsp_init_threads(void) {
+	tx_event_flags_create(&bsp_event_ptr, "BSP Event Flag");
+
+	tx_thread_create(&bsp_measure_thread, "BSP Measurement Thread",
+			bsp_measure_thread_entry, 0, bsp_measure_thread_stack, 512, 10, 1,
+			TX_NO_TIME_SLICE, TX_AUTO_START);
+
+}
+
+void bsp_init_data(void) {
 	bsp.range = 10;
 	bsp.ltc2400_auto_calib.gain = 1.00163363178079886697;
-	bsp.ltc2400_auto_calib.offset = -0.00819/2 ;
+	bsp.ltc2400_auto_calib.offset = -0.00819 / 2;
+	bsp.meas = 0.0;
 }
 
 void bsp_init(void) {
@@ -47,25 +94,20 @@ void bsp_init(void) {
 HAL_StatusTypeDef bsp_read_voltage(double *voltage) {
 	HAL_StatusTypeDef hal_status = HAL_OK;
 	double v_read = 0.0;
-	double sum  = 0.0;
+	double sum = 0.0;
 	double avrg = 0.0;
 
-	for (uint16_t i = 0; i < AVERAGE_COUNT; i++)
-	{
-		ltc2400_read_voltage(&hspi1, &v_read);
-		sum += v_read;
-	}
-	avrg = sum/ AVERAGE_COUNT;
+	ltc2400_read_voltage(&hspi1, &v_read);
 
 #if defined(MAX5719_BIPOLAR)
 		v_read = (v_read - INA159A_MID ) * INA159A_GAIN;
 #elif defined(MAX5719_UNIPOLAR)
-		avrg = bsp.ltc2400_auto_calib.gain*avrg + bsp.ltc2400_auto_calib.offset;
+	avrg = bsp.ltc2400_auto_calib.gain * avrg + bsp.ltc2400_auto_calib.offset;
 
 	if (10 == bsp.range) {
-		*voltage = avrg * (double) 2.0;
+		*voltage = v_read * (double) 2.0;
 	} else {
-		*voltage = avrg * (double) 4.0;
+		*voltage = v_read * (double) 4.0;
 	}
 
 	return HAL_OK;
@@ -73,7 +115,7 @@ HAL_StatusTypeDef bsp_read_voltage(double *voltage) {
 }
 #endif
 
-HAL_StatusTypeDef bsp_set_voltage( double voltage) {
+HAL_StatusTypeDef bsp_set_voltage(double voltage) {
 	HAL_StatusTypeDef hal_status = HAL_OK;
 
 	hal_status = max5719_set_voltage(&hspi3, voltage / 2);
