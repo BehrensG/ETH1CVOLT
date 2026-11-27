@@ -6088,7 +6088,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 63.5) (xy 45.72 63.5)
+			(xy 33.02 63.5) (xy 45.72 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6757,7 +6757,7 @@
 		(uuid "c00c6aed-5658-4029-b47f-e51edd63f2ba")
 	)
 	(label "NRST"
-		(at 39.37 63.5 0)
+		(at 34.29 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6900,7 +6900,7 @@
 	)
 	(hierarchical_label "NRST"
 		(shape bidirectional)
-		(at 39.37 63.5 180)
+		(at 33.02 63.5 180)
 		(effects
 			(font
 				(size 1.27 1.27)

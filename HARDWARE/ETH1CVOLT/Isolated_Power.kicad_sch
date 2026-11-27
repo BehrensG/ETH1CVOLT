@@ -4408,7 +4408,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "-7V/100mA"
+	(text "-6V/100mA"
 		(exclude_from_sim no)
 		(at 368.046 139.7 0)
 		(effects
@@ -4603,7 +4603,7 @@
 		)
 		(uuid "b16fa813-2a34-4285-88a4-2270e5a21546")
 	)
-	(text "+7V/100mA"
+	(text "+6V/100mA"
 		(exclude_from_sim no)
 		(at 367.792 98.298 0)
 		(effects
@@ -8855,13 +8855,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C69")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -9385,6 +9378,20 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "R51")
 					(unit 1)
+					(variant
+						(name "A")
+						(field
+							(name "Value")
+							(value "88k7/1%/100mW")
+						)
+					)
+					(variant
+						(name "B")
+						(field
+							(name "Value")
+							(value "88k7/1%/100mW")
+						)
+					)
 				)
 			)
 		)
@@ -9724,13 +9731,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C100")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -10193,13 +10193,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C58")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -10405,13 +10398,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C71")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -10516,13 +10502,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C102")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -10630,10 +10609,6 @@
 					(variant
 						(name "A")
 						(in_bom no)
-						(field
-							(name "Value")
-							(value "10k/1%/100mW")
-						)
 					)
 				)
 			)
@@ -11019,13 +10994,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C98")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -13483,13 +13451,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C61")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -15059,13 +15020,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C101")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -15573,13 +15527,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C68")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -15865,13 +15812,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C87")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -16648,13 +16588,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C82")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -17624,13 +17557,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C59")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -17735,13 +17661,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C99")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -18048,13 +17967,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C83")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -18442,6 +18354,20 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "R47")
 					(unit 1)
+					(variant
+						(name "A")
+						(field
+							(name "Value")
+							(value "88k7/1%/100mW")
+						)
+					)
+					(variant
+						(name "B")
+						(field
+							(name "Value")
+							(value "88k7/1%/100mW")
+						)
+					)
 				)
 			)
 		)
@@ -19299,13 +19225,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C88")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -20051,13 +19970,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C70")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -20240,13 +20152,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C60")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -20455,13 +20360,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C67")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)
@@ -22023,13 +21921,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9/3792e714-f26f-49b0-bbd4-6be3413e0452"
 					(reference "C97")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)

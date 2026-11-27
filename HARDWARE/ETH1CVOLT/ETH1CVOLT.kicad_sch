@@ -40,7 +40,7 @@
 				(type solid)
 			)
 		)
-		(column_widths 7.62 38.1 106.68)
+		(column_widths 7.62 38.1 124.46)
 		(row_heights 2.54 5.08 5.08 5.08 5.08 5.08 5.08 5.08 5.08 5.08 5.08 5.08
 			5.08
 		)
@@ -48,7 +48,7 @@
 		(cells
 			(table_cell "NR"
 				(exclude_from_sim no)
-				(at 132.08 66.04 0)
+				(at 120.65 66.04 0)
 				(size 7.62 2.54)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -67,7 +67,7 @@
 			)
 			(table_cell "NAME"
 				(exclude_from_sim no)
-				(at 139.7 66.04 0)
+				(at 128.27 66.04 0)
 				(size 38.1 2.54)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -86,8 +86,8 @@
 			)
 			(table_cell "DESCRIPTION"
 				(exclude_from_sim no)
-				(at 177.8 66.04 0)
-				(size 106.68 2.54)
+				(at 166.37 66.04 0)
+				(size 124.46 2.54)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -105,7 +105,7 @@
 			)
 			(table_cell "1"
 				(exclude_from_sim no)
-				(at 132.08 68.58 0)
+				(at 120.65 68.58 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -123,7 +123,7 @@
 			)
 			(table_cell "BLOCK DIAGRAM"
 				(exclude_from_sim no)
-				(at 139.7 68.58 0)
+				(at 128.27 68.58 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -139,10 +139,10 @@
 				)
 				(uuid "dc5f6e4f-f457-4fd6-8137-942a8ae333d3")
 			)
-			(table_cell ""
+			(table_cell "Block diagram"
 				(exclude_from_sim no)
-				(at 177.8 68.58 0)
-				(size 106.68 5.08)
+				(at 166.37 68.58 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -159,7 +159,7 @@
 			)
 			(table_cell "2"
 				(exclude_from_sim no)
-				(at 132.08 73.66 0)
+				(at 120.65 73.66 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -177,7 +177,7 @@
 			)
 			(table_cell "MCU"
 				(exclude_from_sim no)
-				(at 139.7 73.66 0)
+				(at 128.27 73.66 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -193,10 +193,10 @@
 				)
 				(uuid "dbe717f4-8fac-470c-a74d-1b5879966947")
 			)
-			(table_cell ""
+			(table_cell "STM32H743VITx with external EEPROM that stores device setup (IP address, SCPI device info) and calibration data."
 				(exclude_from_sim no)
-				(at 177.8 73.66 0)
-				(size 106.68 5.08)
+				(at 166.37 73.66 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -213,7 +213,7 @@
 			)
 			(table_cell "3"
 				(exclude_from_sim no)
-				(at 132.08 78.74 0)
+				(at 120.65 78.74 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -231,7 +231,7 @@
 			)
 			(table_cell "ETHERNET"
 				(exclude_from_sim no)
-				(at 139.7 78.74 0)
+				(at 128.27 78.74 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -247,10 +247,10 @@
 				)
 				(uuid "8e4b68c5-5a50-473f-90d8-250b86feefa1")
 			)
-			(table_cell ""
+			(table_cell "Ethernet based on LAN8742A, using RMII interface."
 				(exclude_from_sim no)
-				(at 177.8 78.74 0)
-				(size 106.68 5.08)
+				(at 166.37 78.74 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -267,7 +267,7 @@
 			)
 			(table_cell "4"
 				(exclude_from_sim no)
-				(at 132.08 83.82 0)
+				(at 120.65 83.82 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -285,7 +285,7 @@
 			)
 			(table_cell "ADC"
 				(exclude_from_sim no)
-				(at 139.7 83.82 0)
+				(at 128.27 83.82 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -301,10 +301,10 @@
 				)
 				(uuid "c6b2850d-1c77-4a79-9899-656ba1bd18b3")
 			)
-			(table_cell ""
+			(table_cell "24 bit ADC using LTC2400."
 				(exclude_from_sim no)
-				(at 177.8 83.82 0)
-				(size 106.68 5.08)
+				(at 166.37 83.82 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -321,7 +321,7 @@
 			)
 			(table_cell "5"
 				(exclude_from_sim no)
-				(at 132.08 88.9 0)
+				(at 120.65 88.9 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -339,7 +339,7 @@
 			)
 			(table_cell "VOLTAGE REFERENCE"
 				(exclude_from_sim no)
-				(at 139.7 88.9 0)
+				(at 128.27 88.9 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -355,10 +355,10 @@
 				)
 				(uuid "256f246c-d0f4-44e1-9934-7e1181916607")
 			)
-			(table_cell ""
+			(table_cell "5V reference for MDAC."
 				(exclude_from_sim no)
-				(at 177.8 88.9 0)
-				(size 106.68 5.08)
+				(at 166.37 88.9 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -375,7 +375,7 @@
 			)
 			(table_cell "6"
 				(exclude_from_sim no)
-				(at 132.08 93.98 0)
+				(at 120.65 93.98 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -393,7 +393,7 @@
 			)
 			(table_cell "DAC"
 				(exclude_from_sim no)
-				(at 139.7 93.98 0)
+				(at 128.27 93.98 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -409,10 +409,10 @@
 				)
 				(uuid "98743b37-52b4-4361-982b-a6a6a1edc259")
 			)
-			(table_cell ""
+			(table_cell "MAX5719 20 bit MDAC. Can be used in bipolar and unipolar mode."
 				(exclude_from_sim no)
-				(at 177.8 93.98 0)
-				(size 106.68 5.08)
+				(at 166.37 93.98 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -429,7 +429,7 @@
 			)
 			(table_cell "7"
 				(exclude_from_sim no)
-				(at 132.08 99.06 0)
+				(at 120.65 99.06 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -447,7 +447,7 @@
 			)
 			(table_cell "ISO DIG"
 				(exclude_from_sim no)
-				(at 139.7 99.06 0)
+				(at 128.27 99.06 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -463,10 +463,10 @@
 				)
 				(uuid "76a5d770-7738-435d-bae7-29bd05b70f6a")
 			)
-			(table_cell ""
+			(table_cell "Isolated IO to communicate the digital and analog part of the board."
 				(exclude_from_sim no)
-				(at 177.8 99.06 0)
-				(size 106.68 5.08)
+				(at 166.37 99.06 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -483,7 +483,7 @@
 			)
 			(table_cell "8"
 				(exclude_from_sim no)
-				(at 132.08 104.14 0)
+				(at 120.65 104.14 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -501,7 +501,7 @@
 			)
 			(table_cell "RANGE 10V"
 				(exclude_from_sim no)
-				(at 139.7 104.14 0)
+				(at 128.27 104.14 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -517,10 +517,10 @@
 				)
 				(uuid "2a5f1fc6-3153-4876-b604-3e03c85bb5ea")
 			)
-			(table_cell ""
+			(table_cell "10V range output circuit."
 				(exclude_from_sim no)
-				(at 177.8 104.14 0)
-				(size 106.68 5.08)
+				(at 166.37 104.14 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -537,7 +537,7 @@
 			)
 			(table_cell "9"
 				(exclude_from_sim no)
-				(at 132.08 109.22 0)
+				(at 120.65 109.22 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -555,7 +555,7 @@
 			)
 			(table_cell "RANGE 20V"
 				(exclude_from_sim no)
-				(at 139.7 109.22 0)
+				(at 128.27 109.22 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -571,10 +571,10 @@
 				)
 				(uuid "f60ca914-8218-439b-87f5-aaf5c8fe5287")
 			)
-			(table_cell ""
+			(table_cell "20V range output circuit."
 				(exclude_from_sim no)
-				(at 177.8 109.22 0)
-				(size 106.68 5.08)
+				(at 166.37 109.22 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -591,7 +591,7 @@
 			)
 			(table_cell "10"
 				(exclude_from_sim no)
-				(at 132.08 114.3 0)
+				(at 120.65 114.3 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -609,7 +609,7 @@
 			)
 			(table_cell "POWER.ISO POWER"
 				(exclude_from_sim no)
-				(at 139.7 114.3 0)
+				(at 128.27 114.3 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -625,10 +625,10 @@
 				)
 				(uuid "0f79fd73-7495-4cd2-9bfb-0fbbdaa1e008")
 			)
-			(table_cell ""
+			(table_cell "Power supply for the analog part of the PCB."
 				(exclude_from_sim no)
-				(at 177.8 114.3 0)
-				(size 106.68 5.08)
+				(at 166.37 114.3 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -645,7 +645,7 @@
 			)
 			(table_cell "11"
 				(exclude_from_sim no)
-				(at 132.08 119.38 0)
+				(at 120.65 119.38 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -663,7 +663,7 @@
 			)
 			(table_cell "POWER.NON ISO POWER"
 				(exclude_from_sim no)
-				(at 139.7 119.38 0)
+				(at 128.27 119.38 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -679,10 +679,10 @@
 				)
 				(uuid "58de192a-8b9e-4c85-95a0-cdae18cb868d")
 			)
-			(table_cell ""
+			(table_cell "Power supply for the digital section of the PCB, also connected to the external supply voltage."
 				(exclude_from_sim no)
-				(at 177.8 119.38 0)
-				(size 106.68 5.08)
+				(at 166.37 119.38 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -699,7 +699,7 @@
 			)
 			(table_cell "12"
 				(exclude_from_sim no)
-				(at 132.08 124.46 0)
+				(at 120.65 124.46 0)
 				(size 7.62 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -717,7 +717,7 @@
 			)
 			(table_cell "OUTPUT"
 				(exclude_from_sim no)
-				(at 139.7 124.46 0)
+				(at 128.27 124.46 0)
 				(size 38.1 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
@@ -733,10 +733,10 @@
 				)
 				(uuid "b53946b7-f766-46d8-afcf-9ba89ff42ba2")
 			)
-			(table_cell ""
+			(table_cell "Device output with a relay that switches between the 10 V and 20 V ranges, including measurement feedback to the ADC."
 				(exclude_from_sim no)
-				(at 177.8 124.46 0)
-				(size 106.68 5.08)
+				(at 166.37 124.46 0)
+				(size 124.46 5.08)
 				(margins 0.9525 0.9525 0.9525 0.9525)
 				(span 1 1)
 				(fill
@@ -750,6 +750,195 @@
 					(justify left top)
 				)
 				(uuid "ccd20bc1-ed79-4c06-81fd-dddb55aea879")
+			)
+		)
+	)
+	(table
+		(column_count 3)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(column_widths 7.62 38.1 124.46)
+		(row_heights 2.54 5.08 5.08)
+		(uuid "1df4ecc2-a1e6-4c03-bbe4-afe57b080c28")
+		(cells
+			(table_cell "NR"
+				(exclude_from_sim no)
+				(at 120.65 135.89 0)
+				(size 7.62 2.54)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type color)
+					(color 132 132 132 1)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 255 255 255 1)
+					)
+					(justify left top)
+				)
+				(uuid "8abb6235-3ba5-4d1d-8fe0-4880a7a44d80")
+			)
+			(table_cell "VARIANT"
+				(exclude_from_sim no)
+				(at 128.27 135.89 0)
+				(size 38.1 2.54)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type color)
+					(color 132 132 132 1)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 255 255 255 1)
+					)
+					(justify left top)
+				)
+				(uuid "06fcb379-b18b-4884-b5c4-4d0e78aeb77a")
+			)
+			(table_cell "DESCRIPTION"
+				(exclude_from_sim no)
+				(at 166.37 135.89 0)
+				(size 124.46 2.54)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type color)
+					(color 132 132 132 1)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 255 255 255 1)
+					)
+					(justify left top)
+				)
+				(uuid "b5376326-13e5-4e9c-b82d-6225839a70fc")
+			)
+			(table_cell "1"
+				(exclude_from_sim no)
+				(at 120.65 138.43 0)
+				(size 7.62 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "7b495ec1-81c0-48e5-9aca-18eb8f72e027")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 128.27 138.43 0)
+				(size 38.1 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "dc5f6e4f-f457-4fd6-8137-942a8ae333d3")
+			)
+			(table_cell "Bipolar mode."
+				(exclude_from_sim no)
+				(at 166.37 138.43 0)
+				(size 124.46 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "99a1f4d6-6dd2-43cf-8e1f-819e5e366f8b")
+			)
+			(table_cell "2"
+				(exclude_from_sim no)
+				(at 120.65 143.51 0)
+				(size 7.62 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "8b0b9668-cdff-4057-8f2d-c6aa20ecfc09")
+			)
+			(table_cell "B"
+				(exclude_from_sim no)
+				(at 128.27 143.51 0)
+				(size 38.1 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "dbe717f4-8fac-470c-a74d-1b5879966947")
+			)
+			(table_cell "Unipolar mode."
+				(exclude_from_sim no)
+				(at 166.37 143.51 0)
+				(size 124.46 5.08)
+				(margins 0.9525 0.9525 0.9525 0.9525)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(color 0 0 0 1)
+					)
+					(justify left top)
+				)
+				(uuid "dc3c4e86-767a-46a2-a014-ad8273fded2b")
 			)
 		)
 	)

@@ -1887,6 +1887,19 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "+24V"
+		(exclude_from_sim no)
+		(at 94.488 109.982 0)
+		(effects
+			(font
+				(size 2.032 2.032)
+				(thickness 0.254)
+				(bold yes)
+				(color 255 0 0 1)
+			)
+		)
+		(uuid "d6a43e6f-396d-4c4a-9fef-3055d278949a")
+	)
 	(junction
 		(at 160.02 151.13)
 		(diameter 0)
@@ -3112,13 +3125,6 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/85462291-6d94-451a-96ab-b2477caf0aa9"
 					(reference "C56")
 					(unit 1)
-					(variant
-						(name "A")
-						(field
-							(name "Value")
-							(value "10u/35V/X7R")
-						)
-					)
 				)
 			)
 		)

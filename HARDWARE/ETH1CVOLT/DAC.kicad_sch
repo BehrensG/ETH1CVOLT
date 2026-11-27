@@ -2097,9 +2097,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "+/- 5V"
+	(text "UNIPOLAR\n0V - +5V\n\nBIPOLAR\n+/- 5V"
 		(exclude_from_sim no)
-		(at 302.768 124.714 0)
+		(at 302.26 127 0)
 		(effects
 			(font
 				(size 2.032 2.032)
@@ -2109,6 +2109,30 @@
 			)
 		)
 		(uuid "5f3d730d-76a6-4fd2-8ed3-f811c9914431")
+	)
+	(text_box "\nWARNING: The MDAC output at power-on is 0 V. In bipolar mode, this generates -5 V."
+		(exclude_from_sim no)
+		(at 137.16 173.99 0)
+		(size 146.05 25.3999)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width -0.0001)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 194 0 0 1)
+		)
+		(effects
+			(font
+				(size 3.81 3.81)
+				(thickness 0.762)
+				(bold yes)
+				(color 255 255 255 1)
+			)
+			(justify left top)
+		)
+		(uuid "ccda5684-d64a-4d99-a89b-79d606c93354")
 	)
 	(junction
 		(at 146.05 116.84)
@@ -2284,7 +2308,7 @@
 	)
 	(wire
 		(pts
-			(xy 293.37 127) (xy 311.15 127)
+			(xy 293.37 127) (xy 312.42 127)
 		)
 		(stroke
 			(width 0)
@@ -2777,7 +2801,7 @@
 	)
 	(hierarchical_label "DAC_SIG"
 		(shape output)
-		(at 311.15 127 0)
+		(at 312.42 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3466,6 +3490,11 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/e2cff0f2-156b-4ebd-b442-dc8733a740cb"
 					(reference "R24")
 					(unit 1)
+					(variant
+						(name "A")
+						(dnp yes)
+						(in_bom no)
+					)
 				)
 			)
 		)
@@ -3986,6 +4015,11 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/e2cff0f2-156b-4ebd-b442-dc8733a740cb"
 					(reference "R20")
 					(unit 1)
+					(variant
+						(name "A")
+						(dnp no)
+						(in_bom yes)
+					)
 				)
 			)
 		)
@@ -5066,7 +5100,7 @@
 		(dnp no)
 		(uuid "df97283d-33f1-4208-8860-81aadd7f8938")
 		(property "Reference" "U10"
-			(at 245.11 119.888 0)
+			(at 244.856 120.396 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5076,7 +5110,7 @@
 			)
 		)
 		(property "Value" "ADA4522-1ARZ"
-			(at 244.856 122.682 0)
+			(at 244.602 122.682 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5170,6 +5204,36 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/e2cff0f2-156b-4ebd-b442-dc8733a740cb"
 					(reference "U10")
 					(unit 1)
+					(variant
+						(name "A")
+						(field
+							(name "Datasheet")
+							(value "https://www.ti.com/lit/ds/symlink/opa192.pdf")
+						)
+						(field
+							(name "Description")
+							(value "OPAx192 36-V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Low Input Bias Current Op Amp with e-trim")
+						)
+						(field
+							(name "Value")
+							(value "OPA192IDR")
+						)
+					)
+					(variant
+						(name "B")
+						(field
+							(name "Datasheet")
+							(value "https://www.ti.com/lit/ds/symlink/opa192.pdf")
+						)
+						(field
+							(name "Description")
+							(value "OPAx192 36-V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Low Input Bias Current Op Amp with e-trim")
+						)
+						(field
+							(name "Value")
+							(value "OPA192IDR")
+						)
+					)
 				)
 			)
 		)
@@ -5455,6 +5519,11 @@
 				(path "/8d3b546e-b30b-49b2-bc59-8e254df4c067/ea97f94c-dee1-4702-bb32-5cb010d15929/e2cff0f2-156b-4ebd-b442-dc8733a740cb"
 					(reference "R21")
 					(unit 1)
+					(variant
+						(name "A")
+						(dnp no)
+						(in_bom yes)
+					)
 				)
 			)
 		)
