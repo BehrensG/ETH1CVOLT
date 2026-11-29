@@ -36,13 +36,11 @@ HAL_StatusTypeDef ltc2400_read_voltage(SPI_HandleTypeDef *hspi, double *voltage)
 
 	raw_adc = (raw_adc >> 4) & 0x00FFFFFF;
 
-#if defined(MAX5719_UNIPOLAR)
+
 
 	adc_voltage = (double)raw_adc * LTC2400_LSB;
 	*voltage = adc_voltage;
 
-#elif defined(MAX5719_BIPOLAR)
-#endif
 
 	return hal_status;
 }

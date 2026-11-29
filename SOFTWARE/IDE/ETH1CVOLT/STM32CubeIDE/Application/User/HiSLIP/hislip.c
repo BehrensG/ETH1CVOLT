@@ -20,7 +20,7 @@ TX_THREAD server_thread;
 TX_THREAD sync_thread;
 TX_THREAD async_thread;
 uint8_t client_count = 0;
-
+extern char scpi_hislip_input_buffer[SCPI_INPUT_BUFFER_LENGTH];
 // ----------------------------------------------------------------------------
 
 // __attribute__((aligned(4)))  is critical to get it running
@@ -194,7 +194,7 @@ void sync_thread_entry(ULONG thread_input) {
 
 	SCPI_Init(&scpi_hislip_context, scpi_commands, &scpi_hislip_interface,
 			scpi_units_def, SCPI_IDN1, SCPI_IDN2, SCPI_IDN3, SCPI_IDN4,
-			scpi_input_buffer, SCPI_INPUT_BUFFER_LENGTH, scpi_error_queue_data,
+			scpi_hislip_input_buffer, SCPI_INPUT_BUFFER_LENGTH, scpi_error_queue_data,
 			SCPI_ERROR_QUEUE_SIZE);
 
 	scpi_hislip_context.user_context = (void*) &hislip_instr;

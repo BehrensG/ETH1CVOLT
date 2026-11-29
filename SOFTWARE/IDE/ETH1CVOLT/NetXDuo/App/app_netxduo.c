@@ -29,6 +29,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "nxd_bsd.h"
+#include "scpi_server.h"
+#include "hislip.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -186,6 +188,7 @@ UINT MX_NetXDuo_Init(VOID *memory_ptr)
   }
 
   /* USER CODE BEGIN MX_NetXDuo_Init */
+  nx_igmp_enable(&NetXDuoEthIpInstance);
 	CHAR *bsd_stack_ptr;
 	if (tx_byte_allocate(byte_pool, (VOID**) &bsd_stack_ptr, BSD_THREAD_STACK_SIZE,
 			TX_NO_WAIT) != TX_SUCCESS)
@@ -195,6 +198,7 @@ UINT MX_NetXDuo_Init(VOID *memory_ptr)
 	ret = (UINT) bsd_initialize(&NetXDuoEthIpInstance, &NxAppPool, bsd_stack_ptr,
 			BSD_THREAD_STACK_SIZE, 2);
 	hislip_CreateTask();
+	SCPI_CreateTask();
   /* USER CODE END MX_NetXDuo_Init */
 
   return ret;

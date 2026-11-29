@@ -23,6 +23,7 @@ RM := rm -rf
 -include Drivers/STM32H7xx_HAL_Driver/subdir.mk
 -include Drivers/CMSIS/subdir.mk
 -include Drivers/BSP/Components/subdir.mk
+-include Application/User/mDNS/subdir.mk
 -include Application/User/libscpi/src/subdir.mk
 -include Application/User/Startup/subdir.mk
 -include Application/User/SCPI/subdir.mk

@@ -34,6 +34,7 @@
 "./Application/User/libscpi/src/parser.o"
 "./Application/User/libscpi/src/units.o"
 "./Application/User/libscpi/src/utils.o"
+"./Application/User/mDNS/mdns.o"
 "./Drivers/BSP/Components/lan8742.o"
 "./Drivers/CMSIS/system_stm32h7xx.o"
 "./Drivers/STM32H7xx_HAL_Driver/stm32h7xx_hal.o"

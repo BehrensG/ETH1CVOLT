@@ -9,5 +9,4 @@
 #define INC_SCPI_SERVER_H_
 
 void SCPI_CreateTask(void);
-
 #endif /* INC_SCPI_SERVER_H_ */

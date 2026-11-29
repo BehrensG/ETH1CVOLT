@@ -32,6 +32,7 @@ Application/User/NetXDuo/App \
 Application/User/SCPI \
 Application/User/Startup \
 Application/User/libscpi/src \
+Application/User/mDNS \
 Drivers/BSP/Components \
 Drivers/CMSIS \
 Drivers/STM32H7xx_HAL_Driver \

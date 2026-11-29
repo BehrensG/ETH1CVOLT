@@ -13,10 +13,9 @@
 
 bsp_t bsp;
 
-#if BIPOLAR
 #define INA159A_MID (double)2.5
 #define INA159A_GAIN (double)5.0
-#endif
+#define MAX5719_MID (double)2.5
 
 extern SPI_HandleTypeDef hspi1;
 extern SPI_HandleTypeDef hspi3;
@@ -26,7 +25,7 @@ extern SPI_HandleTypeDef hspi3;
 TX_EVENT_FLAGS_GROUP bsp_event_ptr;
 TX_THREAD bsp_measure_thread;
 
-__attribute__((aligned(4)))     int8_t bsp_measure_thread_stack[512];
+__attribute__((aligned(4)))       int8_t bsp_measure_thread_stack[512];
 
 void bsp_measure_thread_entry(ULONG thread_input) {
 	TX_THREAD_NOT_USED(thread_input);
@@ -51,7 +50,6 @@ void bsp_measure_thread_entry(ULONG thread_input) {
 		bsp_read_voltage(&tmp_meas);
 		sum += tmp_meas;
 		meas_count++;
-
 
 		if (meas_count == SAMPLE_COUNT) {
 			avrg = sum / meas_count;
@@ -81,6 +79,7 @@ void bsp_init_data(void) {
 
 void bsp_init(void) {
 	bsp_init_data();
+	max5719_init(); // This should be always first. To set the output voltage to 0V for MAX5719_BIPOLAR mode.
 	dg412_init();
 	max5719_init();
 
@@ -102,8 +101,17 @@ HAL_StatusTypeDef bsp_read_voltage(double *voltage) {
 	ltc2400_read_voltage(&hspi1, &v_read);
 
 #if defined(MAX5719_BIPOLAR)
-		v_read = (v_read - INA159A_MID ) * INA159A_GAIN;
+
+	v_read = (v_read - INA159A_MID ) * INA159A_GAIN;
+
+	if (10 == bsp.range) {
+		*voltage = v_read;
+	} else {
+		*voltage = v_read * (double) 2.0;
+	}
+
 #elif defined(MAX5719_UNIPOLAR)
+
 	avrg = bsp.ltc2400_auto_calib.gain * avrg + bsp.ltc2400_auto_calib.offset;
 
 	if (10 == bsp.range) {
@@ -111,16 +119,41 @@ HAL_StatusTypeDef bsp_read_voltage(double *voltage) {
 	} else {
 		*voltage = v_read * (double) 4.0;
 	}
-
+#endif
 	return HAL_OK;
 
 }
-#endif
 
 HAL_StatusTypeDef bsp_set_voltage(double voltage) {
-	HAL_StatusTypeDef hal_status = HAL_OK;
 
-	hal_status = max5719_set_voltage(&hspi3, voltage / 2);
+	HAL_StatusTypeDef hal_status = HAL_OK;
+	double mdac_voltage = 0.0;
+
+#if defined(MAX5719_BIPOLAR)
+
+	if (10 == bsp.range)
+	{
+		mdac_voltage = MAX5719_MID + voltage / 4;
+	}
+	else
+	{
+		mdac_voltage = MAX5719_MID + voltage / 8;
+	}
+
+#elif defined(MAX5719_UNIPOLAR)
+
+	if (10 == bsp.range)
+	{
+		mdac_voltage = voltage / 2;
+	}
+	else
+	{
+		mdac_voltage = voltage / 4;
+	}
+
+#endif
+
+	hal_status = max5719_set_voltage(&hspi3, mdac_voltage);
 
 	return hal_status;
 }

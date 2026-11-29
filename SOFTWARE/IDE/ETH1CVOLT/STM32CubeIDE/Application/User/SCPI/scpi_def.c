@@ -54,6 +54,12 @@ extern TX_EVENT_FLAGS_GROUP bsp_event_ptr;
 
 // ----------------------------------------------------------------------------
 
+#if defined(MAX5719_BIPOLAR)
+#define MAX5719_MID (double)2.5
+#endif
+
+// ----------------------------------------------------------------------------
+
 scpi_choice_def_t scpi_boolean_select[] = { { "OFF", 0 }, { "ON", 1 },
 		{ "0", 0 }, { "1", 1 },
 		SCPI_CHOICE_LIST_END };
@@ -132,31 +138,23 @@ scpi_result_t SCPI_Range(scpi_t *context) {
 
 	if (10 == value) {
 
-		HAL_Delay(10);
+		HAL_Delay(5);
 		LL_GPIO_SetOutputPin(MCU_REL_RESET_GPIO_Port, MCU_REL_RESET_Pin);
-		HAL_Delay(10);
+		HAL_Delay(5);
 		LL_GPIO_ResetOutputPin(MCU_REL_RESET_GPIO_Port, MCU_REL_RESET_Pin);
 
-		if (20 == bsp.range) {
-			bsp.voltage = bsp.voltage * 2;
-			bsp_set_voltage(bsp.voltage);
-		}
-
 		bsp.range = value;
+		bsp_set_voltage(bsp.voltage);
 
 	} else if (20 == value) {
 
-		HAL_Delay(10);
+		HAL_Delay(5);
 		LL_GPIO_SetOutputPin(MCU_REL_SET_GPIO_Port, MCU_REL_SET_Pin);
-		HAL_Delay(10);
+		HAL_Delay(5);
 		LL_GPIO_ResetOutputPin(MCU_REL_SET_GPIO_Port, MCU_REL_SET_Pin);
 
-		if (10 == bsp.range) {
-			bsp.voltage = bsp.voltage / 2;
-			bsp_set_voltage(bsp.voltage);
-		}
-
 		bsp.range = value;
+		bsp_set_voltage(bsp.voltage);
 
 	} else {
 		SCPI_ErrorPush(context, SCPI_ERROR_NUMERIC_DATA_NOT_ALLOWED);
@@ -183,6 +181,18 @@ scpi_result_t SCPI_Voltage(scpi_t *context) {
 		return SCPI_RES_ERR;
 	}
 
+#if defined(MAX5719_BIPOLAR)
+
+	if ((10 == bsp.range) && (value > 10 || value < -10)) {
+		SCPI_ErrorPush(context, SCPI_ERROR_NUMERIC_DATA_NOT_ALLOWED);
+		return SCPI_RES_ERR;
+	} else if ((20 == bsp.range) && (value > 20 || value < -20)) {
+		SCPI_ErrorPush(context, SCPI_ERROR_DATA_OUT_OF_RANGE);
+		return SCPI_RES_ERR;
+	}
+
+#elif defined(MAX5719_UNIPOLAR)
+
 	if ((10 == bsp.range) && (value > 10 || value < 0)) {
 		SCPI_ErrorPush(context, SCPI_ERROR_NUMERIC_DATA_NOT_ALLOWED);
 		return SCPI_RES_ERR;
@@ -191,12 +201,9 @@ scpi_result_t SCPI_Voltage(scpi_t *context) {
 		return SCPI_RES_ERR;
 	}
 
-	if (20 == bsp.range) {
-		bsp.voltage = value / 2;
-	} else {
-		bsp.voltage = value;
-	}
-	tx_event_flags_set(&bsp_event_ptr, FLAG_VOLT_CHANGE, TX_OR);
+#endif
+
+	bsp.voltage = value;
 	bsp_set_voltage(bsp.voltage);
 
 	return SCPI_RES_OK;
@@ -210,13 +217,12 @@ scpi_result_t SCPI_VoltageQ(scpi_t *context) {
 	double sum = 0.0;
 	double avrg = 0.0;
 
-	for (uint8_t i = 0; i < 10; i++)
-	{
+	for (uint8_t i = 0; i < 10; i++) {
 		bsp_read_voltage(&tmp_meas);
 		sum += tmp_meas;
 	}
-		avrg = sum / 10;
-		bsp.meas = avrg;
+	avrg = sum / 10;
+	bsp.meas = avrg;
 
 	SCPI_ResultDouble(context, bsp.meas);
 
@@ -267,46 +273,10 @@ const scpi_command_t scpi_commands[] = {
 		 {.pattern = "SYSTem:SECure:STATe?", .callback = SCPI_SystemSecureStateQ,},
 		 {.pattern = "SYSTem:SERVice:MDNS[:ENAble]", .callback = SCPI_SystemServiceMDNSEnable,},
 		 {.pattern = "SYSTem:SERVice:MDNS[:ENAble]?", .callback = SCPI_SystemServiceMDNSEnableQ,},
-		 {.pattern = "SYSTem:SERVice:HISLIP[:ENAble]", .callback = SCPI_SystemServiceHISLIPEnable,},
-		 {.pattern = "SYSTem:SERVice:HISLIP[:ENAble]?", .callback = SCPI_SystemServiceHISLIPEnableQ,},
 		 {.pattern = "SYSTem:SERVice:EEPROM", .callback = SCPI_SystemServiceEeprom,},
-		 {.pattern = "SYSTem:SERVice:LED[:ENAble]", .callback = SCPI_SystemServiceLEDEnable,},
-		 {.pattern = "SYSTem:SERVice:LED[:ENAble]?", .callback = SCPI_SystemServiceLEDEnableQ,},
-		 {.pattern = "SYSTem:SERVice:LED:PING", .callback = SCPI_SystemServiceLEDPing,},
 		 {.pattern = "SYSTem:SERVice:RESET", .callback = SCPI_SystemServiceReset,},
 
 		 //{.pattern = "TS", .callback = SCPI_TS,},
-
-
-		 {.pattern = "CONFiguration:RESOLution", .callback = SCPI_AdcConfigurationResolution,},
-		 {.pattern = "CONFiguration:RESOLution?", .callback = SCPI_AdcConfigurationResolutionQ,},
-		 {.pattern = "CONFiguration:SAMPling:TIME:PERIod", .callback = SCPI_AdcConfigurationSamplingTimePeriod,},
-		 {.pattern = "CONFiguration:SAMPling:TIME:PERIod?", .callback = SCPI_AdcConfigurationSamplingTimePeriodQ,},
-		 {.pattern = "CONFiguration:SAMPling:TIME:CYCLe", .callback = SCPI_AdcConfigurationSamplingTimeCycle,},
-		 {.pattern = "CONFiguration:SAMPling:TIME:CYCLe?", .callback = SCPI_AdcConfigurationSamplingTimeCycleQ,},
-		 {.pattern = "CONFiguration:OVERSAMPling[:ENAble]", .callback = SCPI_AdcConfigurationOverSamplingEnable,},
-		 {.pattern = "CONFiguration:OVERSAMPling[:ENAble]?", .callback = SCPI_AdcConfigurationOverSamplingEnableQ,},
-		 {.pattern = "CONFiguration:OVERSAMPling:RATIO", .callback = SCPI_AdcConfigurationOverSamplingRatio,},
-		 {.pattern = "CONFiguration:OVERSAMPling:RATIO?", .callback = SCPI_AdcConfigurationOverSamplingRatioQ,},
-
-		 {.pattern = "CONFiguration:GAIN", .callback = SCPI_AdcConfigurationGain,},
-		 {.pattern = "CONFiguration:GAIN?", .callback = SCPI_AdcConfigurationGainQ,},
-		 {.pattern = "SAMPle:COUNt", .callback = SCPI_AdcConfigurationSampleCount,},
-		 {.pattern = "SAMPle:COUNt?", .callback = SCPI_AdcConfigurationSampleCountQ,},
-
-		 {.pattern = "MEASure?", .callback = SCPI_MeasureQ,},
-		 {.pattern = "READ?", .callback = SCPI_MeasureQ,},
-		 {.pattern = "R?", .callback = SCPI_MeasureQ,},
-		 {.pattern = "FETCh?", .callback = SCPI_FetchQ,},
-		 {.pattern = "DATA[:DATA]?", .callback = SCPI_DataDataQ,},
-
-		 {.pattern = "INITiate[:IMMediate]", .callback = SCPI_Initiate,},
-		 {.pattern = "*TRG", .callback = SCPI_Initiate,},
-
-		 {.pattern = "ADC:NULL:OFFSet:ENAble", .callback = SCPI_NullOffsetEnable,},
-		 {.pattern = "ADC:NULL:OFFSet:ENAble?", .callback = SCPI_NullOffsetEnableQ,},
-		 {.pattern = "ADC:NULL:OFFSet", .callback = SCPI_NullOffset,},
-		 {.pattern = "ADC:NULL:OFFSet?", .callback = SCPI_NullOffsetQ,},
 
 		 {.pattern = "CALibration:COUNt?", .callback = SCPI_CalibrationCountQ,},
 		 {.pattern = "CALibration:STORe", .callback = SCPI_CalibrationStore,},
@@ -314,14 +284,6 @@ const scpi_command_t scpi_commands[] = {
 		 {.pattern = "CALibration:VALue?", .callback = SCPI_CalibrationValueQ,},
 		 {.pattern = "CALIBration:ADC:AUTO[:MODE]", .callback = SCPI_CalibrationAdcAutoMode,},
 
-		 {.pattern = "FORMat[:DATA]", .callback = SCPI_FormatData,},
-		 {.pattern = "FORMat[:DATA]?", .callback = SCPI_FormatDataQ,},
-
-		 {.pattern = "CALCulate:AVERage?", .callback = SCPI_CalculateAverageQ,},
-		 {.pattern = "CALCulate:OFFSet:ENAble", .callback = SCPI_CalculateOffsetEnable,},
-		 {.pattern = "CALCulate:OFFSet:ENAble?", .callback = SCPI_CalculateOffsetEnableQ,},
-		 {.pattern = "CALCulate:OFFSet", .callback = SCPI_CalculateOffset,},
-		 {.pattern = "CALCulate:OFFSet?", .callback = SCPI_CalculateOffsetQ,},
 		 */
 		{ .pattern = "RANGe", .callback = SCPI_Range, }, { .pattern = "RANGe?",
 				.callback = SCPI_RangeQ, }, { .pattern = "VOLTage", .callback =
@@ -344,6 +306,7 @@ scpi_interface_t scpi_hislip_interface = { .error = SCPI_Error, .write =
 
 // --------------------------------------------------------------------------------------------------------------------
 
+char scpi_hislip_input_buffer[SCPI_INPUT_BUFFER_LENGTH];
 char scpi_input_buffer[SCPI_INPUT_BUFFER_LENGTH];
 scpi_error_t scpi_error_queue_data[SCPI_ERROR_QUEUE_SIZE];
 

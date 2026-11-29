@@ -87,7 +87,10 @@ void MX_ETH_Init(void)
   TxConfig.ChecksumCtrl = ETH_CHECKSUM_IPHDR_PAYLOAD_INSERT_PHDR_CALC;
   TxConfig.CRCPadCtrl = ETH_CRC_PAD_INSERT;
   /* USER CODE BEGIN ETH_Init 2 */
-
+  ETH_MACFilterConfigTypeDef filter_config;
+  HAL_ETH_GetMACFilterConfig(&heth, &filter_config);
+  filter_config.PassAllMulticast = ENABLE;
+  HAL_ETH_SetMACFilterConfig(&heth, &filter_config);
   /* USER CODE END ETH_Init 2 */
 
 }

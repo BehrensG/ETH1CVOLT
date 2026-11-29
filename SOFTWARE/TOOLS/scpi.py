@@ -17,16 +17,15 @@ def debug_init(self, *args, **kwargs):
 hislip.RxHeader.__init__ = debug_init
 
 rm = pyvisa.ResourceManager("@py")
-inst = rm.open_resource('tcpip::192.168.1.12::hislip0')
+inst = rm.open_resource('tcpip::192.168.1.12::5025::SOCKET')
 inst.timeout = 2000
 inst.read_termination = '\n'
 inst.write_termination = '\n'
 
 
-inst.write('VOLT 1')
+
+print(inst.query('*IDN?;:SYSTem:ERRor?'))
 sleep(0.01)
-print(inst.query('*IDN?'))
-sleep(0.01)
-print(inst.query('SYST:ERR?'))
+print(inst.query(':SYSTem:ERRor?'))
 sleep(0.01)
 inst.close()
