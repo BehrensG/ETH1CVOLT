@@ -186,7 +186,7 @@ VOID tx_application_define(VOID *first_unused_memory)
     }
 
     /* USER CODE BEGIN MX_NetXDuo_Init_Success */
-    lxi_mdns_thread_init();
+    //lxi_mdns_thread_init();
     /* USER CODE END MX_NetXDuo_Init_Success */
 
   }

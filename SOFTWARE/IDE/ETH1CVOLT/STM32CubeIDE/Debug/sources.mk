@@ -31,6 +31,7 @@ Application/User/HiSLIP \
 Application/User/NetXDuo/App \
 Application/User/SCPI \
 Application/User/Startup \
+Application/User/VXI11 \
 Application/User/libscpi/src \
 Application/User/mDNS \
 Drivers/BSP/Components \

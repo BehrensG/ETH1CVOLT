@@ -31,6 +31,8 @@
 #include "nxd_bsd.h"
 #include "scpi_server.h"
 #include "hislip.h"
+#include "vxi11.h"
+#include "portmap.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -188,7 +190,7 @@ UINT MX_NetXDuo_Init(VOID *memory_ptr)
   }
 
   /* USER CODE BEGIN MX_NetXDuo_Init */
-  nx_igmp_enable(&NetXDuoEthIpInstance);
+  //nx_igmp_enable(&NetXDuoEthIpInstance);
 	CHAR *bsd_stack_ptr;
 	if (tx_byte_allocate(byte_pool, (VOID**) &bsd_stack_ptr, BSD_THREAD_STACK_SIZE,
 			TX_NO_WAIT) != TX_SUCCESS)
@@ -199,6 +201,8 @@ UINT MX_NetXDuo_Init(VOID *memory_ptr)
 			BSD_THREAD_STACK_SIZE, 2);
 	hislip_CreateTask();
 	SCPI_CreateTask();
+	vxi11_server_start();
+	pmap_server_init();
   /* USER CODE END MX_NetXDuo_Init */
 
   return ret;

@@ -25,6 +25,7 @@ RM := rm -rf
 -include Drivers/BSP/Components/subdir.mk
 -include Application/User/mDNS/subdir.mk
 -include Application/User/libscpi/src/subdir.mk
+-include Application/User/VXI11/subdir.mk
 -include Application/User/Startup/subdir.mk
 -include Application/User/SCPI/subdir.mk
 -include Application/User/NetXDuo/App/subdir.mk

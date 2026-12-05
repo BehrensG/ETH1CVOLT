@@ -50,6 +50,7 @@
 #include "scpi/scpi.h"
 #include "stdlib.h"
 #include "string.h"
+#include "vxi11.h"
 
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -168,6 +169,13 @@ size_t SCPI_Write(scpi_t *context, const char *data, size_t len) {
 	return tx_len;
 }
 
+// -----------------------------------------------------------------------------------------------------------
+size_t SCPI_VXI11_Write(scpi_t *context, const char *data, size_t len) {
+  scpi_tx_t* ctx = (scpi_tx_t*)context->user_context;
+  memcpy(&ctx->data[ctx->len], data, len);
+  ctx->len += len;
+  return len;
+}
 // -----------------------------------------------------------------------------------------------------------
 
 scpi_result_t SCPI_Flush(scpi_t *context) {
