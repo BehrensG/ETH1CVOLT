@@ -5,133 +5,66 @@
  *      Author: grzegorz
  */
 
-#include "string.h"
-#include "stddef.h"
-#include "tx_port.h"
-#include "nx_port.h"
 
 #include "rpc.h"
 
 // ----------------------------------------------------------------------------
-static void rcp_call_swap(rpc_msg_call_t *rpc_msg)
-{
-  rpc_msg->rm_direction = htonl(rpc_msg->rm_direction);
-  rpc_msg->rm_xid = htonl(rpc_msg->rm_xid);
-  rpc_msg->ru.RM_cmb.cb_cred.oa_flavor = htonl(
-      rpc_msg->ru.RM_cmb.cb_cred.oa_flavor);
-  rpc_msg->ru.RM_cmb.cb_cred.oa_length = htonl(
-      rpc_msg->ru.RM_cmb.cb_cred.oa_length);
-  rpc_msg->ru.RM_cmb.cb_proc = htonl(rpc_msg->ru.RM_cmb.cb_proc);
-  rpc_msg->ru.RM_cmb.cb_prog = htonl(rpc_msg->ru.RM_cmb.cb_prog);
-  rpc_msg->ru.RM_cmb.cb_rpcvers = htonl(rpc_msg->ru.RM_cmb.cb_rpcvers);
-  rpc_msg->ru.RM_cmb.cb_verf.oa_flavor = htonl(
-      rpc_msg->ru.RM_cmb.cb_verf.oa_flavor);
-  rpc_msg->ru.RM_cmb.cb_verf.oa_length = htonl(
-      rpc_msg->ru.RM_cmb.cb_verf.oa_length);
-  rpc_msg->ru.RM_cmb.cb_vers = htonl(rpc_msg->ru.RM_cmb.cb_vers);
-}
-// ----------------------------------------------------------------------------
-static void rcp_reply_swap(rpc_msg_reply_t *rpc_msg)
-{
-  rpc_msg->rm_direction = htonl(rpc_msg->rm_direction);
-  rpc_msg->rm_xid = htonl(rpc_msg->rm_xid);
-  rpc_msg->ru.RM_rmb.rp_stat = htonl(rpc_msg->ru.RM_rmb.rp_stat);
-  rpc_msg->ru.RM_rmb.ru.RP_ar.ar_verf.oa_flavor = htonl(
-      rpc_msg->ru.RM_rmb.ru.RP_ar.ar_verf.oa_flavor);
-  rpc_msg->ru.RM_rmb.ru.RP_ar.ar_verf.oa_length = htonl(
-      rpc_msg->ru.RM_rmb.ru.RP_ar.ar_verf.oa_length);
-  rpc_msg->ru.RM_rmb.ac_stat = htonl(rpc_msg->ru.RM_rmb.ac_stat);
-}
-// ----------------------------------------------------------------------------
-int32_t rpc_udp_call(void *data, uint16_t len, rpc_msg_call_t *call)
-{
-  int32_t err = VXI11_ERR_OK;
-  size_t rpc_msg_size = sizeof(rpc_msg_call_t);
 
-  if (len >= rpc_msg_size)
+void put_u32(uint8_t *buf, size_t *offset, uint32_t val)
+{
+  uint32_t net_val = htonl(val);
+  memcpy(buf + *offset, &net_val, 4);
+  *offset += 4;
+}
+
+// ----------------------------------------------------------------------------
+
+uint32_t get_u32(const uint8_t *buf, size_t offset)
+{
+  uint32_t net_val;
+  memcpy(&net_val, buf + offset, 4);
+  return ntohl(net_val);
+}
+
+// ----------------------------------------------------------------------------
+
+void put_opaque(uint8_t *buf, size_t *offset, const void *data,
+                       uint32_t len)
+{
+  put_u32(buf, offset, len);
+  if (len > 0)
   {
-    memcpy(call, data, rpc_msg_size);
-    rcp_call_swap(call);
+    memcpy(buf + *offset, data, len);
+    *offset += len;
   }
-
-  return err;
-
-}
-// ----------------------------------------------------------------------------
-int32_t rpc_tcp_call_parser(void *data, uint16_t len, rpc_msg_call_t *call,
-                            rpc_header_t *header)
-{
-  int32_t err = VXI11_ERR_OK;
-  size_t rpc_msg_size = sizeof(rpc_msg_call_t);
-  size_t rpc_header_size = sizeof(rpc_header_t);
-
-  if (len >= rpc_msg_size)
+  uint32_t pad = (4 - (len % 4)) % 4;
+  if (pad > 0)
   {
-    memcpy(header, data, RPC_HEADER_SIZE);
-    header->data = ntohl(header->data);
-    memcpy(call, data + RPC_HEADER_SIZE, rpc_msg_size);
-    rcp_call_swap(call);
-  }
-
-  return err;
-
-}
-// ----------------------------------------------------------------------------
-size_t rpc_sum_size(size_t *sizes, size_t len)
-{
-  size_t sum = 0;
-
-  for (uint8_t i = 0; i < len; i++)
-  {
-    sum += sizes[i];
-  }
-
-  return sum;
-}
-// ----------------------------------------------------------------------------
-void rpc_copy_memory(int8_t *destination, void **sources, size_t *sizes,
-                     uint32_t num_sources)
-{
-  size_t offset = 0;
-  for (uint32_t i = 0; i < num_sources; i++)
-  {
-    memcpy(destination + offset, sources[i], sizes[i]);
-    offset += sizes[i];
+    memset(buf + *offset, 0, pad);
+    *offset += pad;
   }
 }
+
 // ----------------------------------------------------------------------------
-void rpc_parser(void *data, uint16_t len, rpc_header_t *header,
-                rpc_msg_call_t *rpc_msg)
+
+size_t begin_rpc_reply(uint8_t *buf, uint32_t xid)
 {
-  uint32_t offset = 0;
-
-  if (NULL != header)
-  {
-    memcpy(header, data, RPC_HEADER_SIZE);
-    header->data = ntohl(header->data);
-    offset = RPC_HEADER_SIZE;
-  }
-
-  memcpy(rpc_msg, data + offset, sizeof(rpc_msg_call_t));
-
-  rcp_call_swap(rpc_msg);
+  size_t off = 4; /* Reserve 0..3 for 4-byte TCP Record Marking */
+  put_u32(buf, &off, xid);
+  put_u32(buf, &off, 1); /* msg_type = REPLY (1) */
+  put_u32(buf, &off, 0); /* reply_stat = MSG_ACCEPTED (0) */
+  put_u32(buf, &off, 0); /* verf flavor = AUTH_NONE */
+  put_u32(buf, &off, 0); /* verf len = 0 */
+  put_u32(buf, &off, 0); /* accept_stat = SUCCESS (0) */
+  return off; /* Always 28 bytes (4B record mark + 24B RPC reply header) */
 }
+
 // ----------------------------------------------------------------------------
-rpc_msg_reply_t rpc_reply(uint32_t xid, uint32_t rp_stat)
+
+size_t finish_tcp_record(uint8_t *buf, size_t total_len)
 {
-  rpc_msg_reply_t reply;
-
-  memset(&reply, 0, sizeof(rpc_msg_reply_t));
-
-  reply.rm_xid = xid;
-  reply.rm_direction = REPLY;
-  reply.ru.RM_rmb.rp_stat = rp_stat;
-
-  reply.ru.RM_rmb.ru.RP_ar.ar_verf.oa_flavor = 0;
-  reply.ru.RM_rmb.ac_stat = 0;
-
-  rcp_reply_swap(&reply);
-
-  return reply;
-
+  uint32_t rpc_len = (uint32_t) (total_len - 4);
+  uint32_t rec_mark = htonl(0x80000000U | rpc_len); /* Last fragment bit + length */
+  memcpy(buf, &rec_mark, 4);
+  return total_len;
 }

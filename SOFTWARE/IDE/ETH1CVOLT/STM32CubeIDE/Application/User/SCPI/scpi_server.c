@@ -90,9 +90,6 @@ size_t SCPI_WriteHiSLIP(scpi_t *context, const char *data, size_t len) {
 
 	if (NULL != hislip_instr) {
 		uint16_t hs = 0;
-		size_t test = 0;
-
-		test = strlen(&context->end[0]);
 
 		memcpy(&hs, data, sizeof(hs));
 		hs = htons(hs);
@@ -204,7 +201,6 @@ int SCPI_Error(scpi_t *context, int_fast16_t err) {
 
 scpi_result_t SCPI_Control(scpi_t *context, scpi_ctrl_name_t ctrl,
 		scpi_reg_val_t val) {
-	char b[16];
 
 	if (SCPI_CTRL_SRQ == ctrl) {
 		iprintf("**SRQ: 0x%X (%d)\r\n", val, val);

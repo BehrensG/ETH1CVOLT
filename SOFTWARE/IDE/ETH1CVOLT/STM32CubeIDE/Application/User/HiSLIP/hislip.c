@@ -141,7 +141,6 @@ void async_thread_entry(ULONG thread_input) {
 	hislip_instr.socket = (int32_t) thread_input;
 	TX_THREAD *current_thread_ptr;
 	current_thread_ptr = tx_thread_identify();
-	uint32_t status = 0;
 
 	while (1) {
 		switch (hislip_Recv(&hislip_instr)) {
@@ -190,7 +189,6 @@ void sync_thread_entry(ULONG thread_input) {
 	hislip_instr.socket = (int32_t) thread_input;
 	TX_THREAD *current_thread_ptr;
 	current_thread_ptr = tx_thread_identify();
-	uint32_t status = 0;
 
 	SCPI_Init(&scpi_hislip_context, scpi_commands, &scpi_hislip_interface,
 			scpi_units_def, SCPI_IDN1, SCPI_IDN2, SCPI_IDN3, SCPI_IDN4,
@@ -237,7 +235,6 @@ void sync_thread_entry(ULONG thread_input) {
 void server_thread_entry(ULONG thread_input) {
 	int32_t server_socket;
 	int32_t status;
-	int32_t test;
 	struct sockaddr_in server_addr;
 	struct sockaddr_in client_addr;
 	int32_t addr_len = sizeof(client_addr);

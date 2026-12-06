@@ -8,8 +8,7 @@
 #include "portmap.h"
 #include "vxi11.h"
 #include "scpi_def.h"
-#include "app_azure_rtos.h"
-#include "nxd_bsd.h"
+#include "rpc.h"
 
 // ----------------------------------------------------------------------------
 
@@ -36,69 +35,7 @@ TX_THREAD vxi11_server_thread;
 
 // ----------------------------------------------------------------------------
 
-__attribute__((aligned(4))) int8_t vxi11_server_thread_stack[VXI11_SERVER_THREAD_STACKSIZE];
-
-
-// ----------------------------------------------------------------------------
-
-static void put_u32(uint8_t *buf, size_t *offset, uint32_t val)
-{
-  uint32_t net_val = htonl(val);
-  memcpy(buf + *offset, &net_val, 4);
-  *offset += 4;
-}
-
-// ----------------------------------------------------------------------------
-
-static uint32_t get_u32(const uint8_t *buf, size_t offset)
-{
-  uint32_t net_val;
-  memcpy(&net_val, buf + offset, 4);
-  return ntohl(net_val);
-}
-
-// ----------------------------------------------------------------------------
-
-static void put_opaque(uint8_t *buf, size_t *offset, const void *data,
-                       uint32_t len)
-{
-  put_u32(buf, offset, len);
-  if (len > 0)
-  {
-    memcpy(buf + *offset, data, len);
-    *offset += len;
-  }
-  uint32_t pad = (4 - (len % 4)) % 4;
-  if (pad > 0)
-  {
-    memset(buf + *offset, 0, pad);
-    *offset += pad;
-  }
-}
-
-// ----------------------------------------------------------------------------
-
-static size_t begin_rpc_reply(uint8_t *buf, uint32_t xid)
-{
-  size_t off = 4; /* Reserve 0..3 for 4-byte TCP Record Marking */
-  put_u32(buf, &off, xid);
-  put_u32(buf, &off, 1); /* msg_type = REPLY (1) */
-  put_u32(buf, &off, 0); /* reply_stat = MSG_ACCEPTED (0) */
-  put_u32(buf, &off, 0); /* verf flavor = AUTH_NONE */
-  put_u32(buf, &off, 0); /* verf len = 0 */
-  put_u32(buf, &off, 0); /* accept_stat = SUCCESS (0) */
-  return off; /* Always 28 bytes (4B record mark + 24B RPC reply header) */
-}
-
-// ----------------------------------------------------------------------------
-
-static size_t finish_tcp_record(uint8_t *buf, size_t total_len)
-{
-  uint32_t rpc_len = (uint32_t) (total_len - 4);
-  uint32_t rec_mark = htonl(0x80000000U | rpc_len); /* Last fragment bit + length */
-  memcpy(buf, &rec_mark, 4);
-  return total_len;
-}
+__attribute__((aligned(4)))    int8_t vxi11_server_thread_stack[VXI11_SERVER_THREAD_STACKSIZE];
 
 // ----------------------------------------------------------------------------
 
@@ -227,7 +164,7 @@ void handle_client(int client_sock)
         pending_len = ctx->len;
         memcpy(pending_reply, ctx->data, ctx->len);
         ctx->len = 0;
-        memset(ctx->data,0,VXI11_BUFFER_SIZE);
+        memset(ctx->data, 0, VXI11_BUFFER_SIZE);
         tx_len = pack_device_write_reply(tx, xid, 0, data_len);
         break;
       }
@@ -287,14 +224,15 @@ static void vxi11_server_thread_entry(ULONG thread_input)
   server_addr.sin_addr.s_addr = htonl(INADDR_ANY);
   server_addr.sin_port = htons(VXI11_PORT);
 
-  if (bind(server_sock, (struct sockaddr*) &server_addr, sizeof(server_addr))
-      < 0)
+  if (NX_SOC_ERROR
+      == bind(server_sock, (struct sockaddr*) &server_addr,
+              sizeof(server_addr)))
   {
     soc_close(server_sock);
     return;
   }
 
-  if (listen(server_sock, 1) < 0)
+  if (NX_SOC_ERROR == listen(server_sock, 1))
   {
     soc_close(server_sock);
     return;
@@ -305,9 +243,13 @@ static void vxi11_server_thread_entry(ULONG thread_input)
     client_socket = accept(server_sock, (struct sockaddr*) &client_addr,
                            &addr_len);
 
-      tx_thread_sleep(10);
+    tx_thread_sleep(10);
+
+    if (0 < client_socket)
+    {
       handle_client(client_socket);
       soc_close(client_socket);
+    }
   }
 }
 

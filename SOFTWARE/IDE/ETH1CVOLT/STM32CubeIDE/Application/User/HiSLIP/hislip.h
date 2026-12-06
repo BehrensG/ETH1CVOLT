@@ -175,6 +175,9 @@ err_t hislip_MsgSend(hislip_instr_t *hislip_instr, hislip_msg_t *msg_tx, size_t 
 void hislip_htonl(hislip_msg_t *hislip_msg);
 void hislip_DataHeader(hislip_instr_t *hislip_instr, hislip_msg_t *msg,
 		uint8_t msg_type, uint32_t size);
+size_t hislip_SumSize(size_t *sizes, size_t len);
+void hislip_CopyMemory(char *destination, void **sources, size_t *sizes,
+    unsigned int num_sources);
 
 void hislip_CreateTask(void);
 

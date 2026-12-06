@@ -18,8 +18,6 @@ err_t hislip_InitializeResponse(hislip_instr_t *hislip_instr)
 	char *data;
 	hislip_msg_t msg_rx, msg_tx;
 
-	NX_PACKET *packet;
-
 	memset(name_rx, 0, 12);
 
 	msg_rx = hislip_MsgParser(hislip_instr);
