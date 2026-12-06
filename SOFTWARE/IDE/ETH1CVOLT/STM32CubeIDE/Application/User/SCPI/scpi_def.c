@@ -38,15 +38,15 @@
 //#include <stdio.h>
 #include "stdlib.h"
 #include "string.h"
-
+#include "app_azure_rtos.h"
 #include "main.h"
+
 #include "scpi_def.h"
 #include "scpi/scpi.h"
 #include "error.h"
 #include "printf.h"
 #include "bsp.h"
-#include "app_azure_rtos.h"
-
+#include "scpi_system.h"
 // ----------------------------------------------------------------------------
 
 extern bsp_t bsp;
@@ -232,33 +232,32 @@ scpi_result_t SCPI_VoltageQ(scpi_t *context) {
 
 const scpi_command_t scpi_commands[] = {
 /* IEEE Mandated Commands (SCPI std V1999.0 4.1.1) */
-{ .pattern = "*CLS", .callback = SCPI_CoreCls, }, { .pattern = "*ESE",
-    .callback = SCPI_CoreEse, },
-    { .pattern = "*ESE?", .callback = SCPI_CoreEseQ, }, { .pattern = "*ESR?",
-        .callback = SCPI_CoreEsrQ, }, { .pattern = "*IDN?", .callback =
-        SCPI_IdnQ, }, { .pattern = "*OPC", .callback = SCPI_CoreOpc, }, {
-        .pattern = "*OPC?", .callback = SCPI_CoreOpcQ, }, { .pattern = "*RST",
-        .callback = SCPI_Rst, },
-    { .pattern = "*SRE", .callback = SCPI_CoreSre, }, { .pattern = "*SRE?",
-        .callback = SCPI_CoreSreQ, }, { .pattern = "*STB?", .callback =
-        SCPI_CoreStbQ, }, { .pattern = "*TST?", .callback = SCPI_CoreTstQ, }, {
-        .pattern = "*WAI", .callback = SCPI_CoreWai, },
+    { .pattern = "*CLS", .callback = SCPI_CoreCls, },
+    { .pattern = "*ESE", .callback = SCPI_CoreEse, },
+    { .pattern = "*ESE?", .callback = SCPI_CoreEseQ, },
+    { .pattern = "*ESR?", .callback = SCPI_CoreEsrQ, },
+    { .pattern = "*IDN?", .callback = SCPI_IdnQ, },
+    { .pattern = "*OPC", .callback = SCPI_CoreOpc, },
+    { .pattern = "*OPC?", .callback = SCPI_CoreOpcQ, },
+    { .pattern = "*RST", .callback = SCPI_Rst, },
+    { .pattern = "*SRE", .callback = SCPI_CoreSre, },
+    { .pattern = "*SRE?", .callback = SCPI_CoreSreQ, },
+    { .pattern = "*STB?", .callback = SCPI_CoreStbQ, },
+    { .pattern = "*TST?", .callback = SCPI_CoreTstQ, },
+    { .pattern = "*WAI", .callback = SCPI_CoreWai, },
 
-    { .pattern = "STATus:QUEStionable[:EVENt]?", .callback =
-        SCPI_StatusQuestionableEventQ, },
+    { .pattern = "STATus:QUEStionable[:EVENt]?", .callback = SCPI_StatusQuestionableEventQ, },
     /* {.pattern = "STATus:QUEStionable:CONDition?", .callback = scpi_stub_callback,}, */
-    { .pattern = "STATus:QUEStionable:ENABle", .callback =
-        SCPI_StatusQuestionableEnable, }, { .pattern =
-        "STATus:QUEStionable:ENABle?", .callback =
-        SCPI_StatusQuestionableEnableQ, },
+    { .pattern = "STATus:QUEStionable:ENABle", .callback = SCPI_StatusQuestionableEnable, },
+    { .pattern = "STATus:QUEStionable:ENABle?", .callback = SCPI_StatusQuestionableEnableQ, },
 
     { .pattern = "STATus:PRESet", .callback = SCPI_StatusPreset, },
 
     /* Required SCPI commands (SCPI std V1999.0 4.2.1) */
-    { .pattern = "SYSTem:ERRor[:NEXT]?", .callback = SCPI_SystemErrorQ, }, {
-        .pattern = "SYSTem:ERRor:COUNt?", .callback = SCPI_SystemErrorCountQ, },
+    { .pattern = "SYSTem:ERRor[:NEXT]?", .callback = SCPI_SystemErrorQ, },
+    { .pattern = "SYSTem:ERRor:COUNt?", .callback = SCPI_SystemErrorCountQ, },
     { .pattern = "SYSTem:VERSion?", .callback = SCPI_SystemVersionQ, },
-    /*
+
      {.pattern = "SYSTem:COMMunicate:LAN:IPADdress", .callback = SCPI_SystemCommunicateLanIpAddress,},
      {.pattern = "SYSTem:COMMunicate:LAN:IPADdress?", .callback = SCPI_SystemCommunicateLanIpAddressQ,},
      {.pattern = "SYSTem:COMMunicate:LAN:SMASk", .callback = SCPI_SystemCommunicateLanIpSmask,},
@@ -276,19 +275,19 @@ const scpi_command_t scpi_commands[] = {
      {.pattern = "SYSTem:SERVice:RESET", .callback = SCPI_SystemServiceReset,},
 
      //{.pattern = "TS", .callback = SCPI_TS,},
-
+/*
      {.pattern = "CALibration:COUNt?", .callback = SCPI_CalibrationCountQ,},
      {.pattern = "CALibration:STORe", .callback = SCPI_CalibrationStore,},
      {.pattern = "CALibration:VALue", .callback = SCPI_CalibrationValue,},
      {.pattern = "CALibration:VALue?", .callback = SCPI_CalibrationValueQ,},
-     {.pattern = "CALIBration:ADC:AUTO[:MODE]", .callback = SCPI_CalibrationAdcAutoMode,},
 
      */
-    { .pattern = "RANGe", .callback = SCPI_Range, }, { .pattern = "RANGe?",
-        .callback = SCPI_RangeQ, }, { .pattern = "VOLTage", .callback =
-        SCPI_Voltage, }, { .pattern = "VOLTage?", .callback = SCPI_VoltageQ, },
-    { .pattern = "TS", .callback = SCPI_TS, }, { .pattern = "TS?", .callback =
-        SCPI_TSQ, },
+    { .pattern = "RANGe", .callback = SCPI_Range, },
+    { .pattern = "RANGe?", .callback = SCPI_RangeQ, },
+    { .pattern = "VOLTage", .callback = SCPI_Voltage, },
+    { .pattern = "VOLTage?", .callback = SCPI_VoltageQ, },
+    { .pattern = "TS", .callback = SCPI_TS, },
+    { .pattern = "TS?", .callback = SCPI_TSQ, },
 
     SCPI_CMD_LIST_END };
 

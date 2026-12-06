@@ -6,18 +6,24 @@
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
 ../Application/User/SCPI/printf.c \
+../Application/User/SCPI/scpi_calibration.c \
 ../Application/User/SCPI/scpi_def.c \
-../Application/User/SCPI/scpi_server.c 
+../Application/User/SCPI/scpi_server.c \
+../Application/User/SCPI/scpi_system.c 
 
 OBJS += \
 ./Application/User/SCPI/printf.o \
+./Application/User/SCPI/scpi_calibration.o \
 ./Application/User/SCPI/scpi_def.o \
-./Application/User/SCPI/scpi_server.o 
+./Application/User/SCPI/scpi_server.o \
+./Application/User/SCPI/scpi_system.o 
 
 C_DEPS += \
 ./Application/User/SCPI/printf.d \
+./Application/User/SCPI/scpi_calibration.d \
 ./Application/User/SCPI/scpi_def.d \
-./Application/User/SCPI/scpi_server.d 
+./Application/User/SCPI/scpi_server.d \
+./Application/User/SCPI/scpi_system.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -27,7 +33,7 @@ Application/User/SCPI/%.o Application/User/SCPI/%.su Application/User/SCPI/%.cyc
 clean: clean-Application-2f-User-2f-SCPI
 
 clean-Application-2f-User-2f-SCPI:
-	-$(RM) ./Application/User/SCPI/printf.cyclo ./Application/User/SCPI/printf.d ./Application/User/SCPI/printf.o ./Application/User/SCPI/printf.su ./Application/User/SCPI/scpi_def.cyclo ./Application/User/SCPI/scpi_def.d ./Application/User/SCPI/scpi_def.o ./Application/User/SCPI/scpi_def.su ./Application/User/SCPI/scpi_server.cyclo ./Application/User/SCPI/scpi_server.d ./Application/User/SCPI/scpi_server.o ./Application/User/SCPI/scpi_server.su
+	-$(RM) ./Application/User/SCPI/printf.cyclo ./Application/User/SCPI/printf.d ./Application/User/SCPI/printf.o ./Application/User/SCPI/printf.su ./Application/User/SCPI/scpi_calibration.cyclo ./Application/User/SCPI/scpi_calibration.d ./Application/User/SCPI/scpi_calibration.o ./Application/User/SCPI/scpi_calibration.su ./Application/User/SCPI/scpi_def.cyclo ./Application/User/SCPI/scpi_def.d ./Application/User/SCPI/scpi_def.o ./Application/User/SCPI/scpi_def.su ./Application/User/SCPI/scpi_server.cyclo ./Application/User/SCPI/scpi_server.d ./Application/User/SCPI/scpi_server.o ./Application/User/SCPI/scpi_server.su ./Application/User/SCPI/scpi_system.cyclo ./Application/User/SCPI/scpi_system.d ./Application/User/SCPI/scpi_system.o ./Application/User/SCPI/scpi_system.su
 
 .PHONY: clean-Application-2f-User-2f-SCPI
 

@@ -72,8 +72,8 @@ void Error_Handler(void);
 #define MCU_DEF_GPIO_Port GPIOE
 #define MCU_ADC_NSS_Pin LL_GPIO_PIN_4
 #define MCU_ADC_NSS_GPIO_Port GPIOA
-#define EEPROM_nWR_Pin LL_GPIO_PIN_9
-#define EEPROM_nWR_GPIO_Port GPIOA
+#define EEPROM_nWP_Pin LL_GPIO_PIN_9
+#define EEPROM_nWP_GPIO_Port GPIOA
 #define MCU_DAC_NSS_Pin LL_GPIO_PIN_15
 #define MCU_DAC_NSS_GPIO_Port GPIOA
 #define MCU_DAC_SCLK_Pin LL_GPIO_PIN_10

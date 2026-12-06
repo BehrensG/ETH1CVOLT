@@ -182,6 +182,10 @@ extern "C" {
     XE(SCPI_ERROR_USER_REQUEST,                 -600, "User request")                                 \
     XE(SCPI_ERROR_REQUEST_CONTROL,              -700, "Request control")                              \
     XE(SCPI_ERROR_OPERATION_COMPLETE,           -800, "Operation complete")                           \
+    XE(SCPI_ERROR_SERVICE_INVALID_PASSWORD,     -900, "Invalid password")                             \
+    XE(SCPI_ERROR_CALIBRATION_MEMORY_SECURE,    -910, "Calibration memory secure")                    \
+    XE(SCPI_ERROR_CALIBRATION_MEAS_OUT_OF_RANGE,-920, "Calibration measurement out of range")         \
+
 
 
     enum {

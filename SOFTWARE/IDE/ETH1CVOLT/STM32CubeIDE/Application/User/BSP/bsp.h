@@ -43,6 +43,29 @@
 #define FLAG_MEAS_DONE 		0x00000004
 #define FLAG_VOLT_CHANGE	0x00000002
 
+// --------------------------------------------------------------------------------------------------------------------
+
+typedef enum bsp_result
+{
+  BSP_OK = 0,
+  BSP_COMM_OK = BSP_OK,
+  BSP_ERROR = -1,
+  BSP_ERROR_TIMEOUT = -2,
+
+  /* I2C Errors */
+  BSP_ERROR_I2C_BUS_NOT_READY = -20,
+  BSP_ERROR_I2C_BUFFER_OVERFLOW = -22,
+  BSP_ERROR_I2C_ARBITRATION_LOST = -23,
+  BSP_ERROR_I2C_BUS_ERROR = -24,
+  BSP_ERROR_I2C_NACK_RECEIVED = -25,
+  BSP_ERROR_I2C_FAIL = -26,
+
+  BSP_EEPROM_WRITE_ERROR = -50,
+  BSP_EEPROM_READ_ERROR = -51,
+  BSP_EEPROM_NO_CONNECTION = -52,
+  BSP_EEPROM_EMPTY = -53
+
+} bsp_result_t;
 
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -64,24 +87,19 @@ typedef struct {
 
 typedef struct {
 
-	float gain;
-	float offset;
+	double gain;
+	double offset;
 	uint32_t count;
 
 } bsp_calibration_t;
 
-typedef struct {
-	uint8_t nominal_current;
-	float multiplier;
-
-} bsp_setup_t;
 
 typedef struct {
 	uint8_t mdns;
 
 } bsp_services_t;
 
-#define EEPROM_CFG_SIZE 	sizeof(bsp_ip4_lan_t) + sizeof(bsp_scpi_info_t) + 2*sizeof(bsp_calibration_t) + sizeof(bsp_setup_t) + sizeof(bsp_services_t)
+#define EEPROM_CFG_SIZE 	sizeof(bsp_ip4_lan_t) + sizeof(bsp_scpi_info_t) + 2*sizeof(bsp_calibration_t) + sizeof(bsp_services_t)
 
 typedef union {
 	struct data {
@@ -90,7 +108,6 @@ typedef union {
 		bsp_scpi_info_t info;
 		bsp_calibration_t calib_adc;
 		bsp_calibration_t calib_dac;
-		bsp_setup_t setup;
 		bsp_services_t services;
 
 	} structure;
